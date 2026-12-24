@@ -41,12 +41,14 @@
 		<!-- spring -->
 		<spring-boot.version>4.1.1</spring-boot.version>
 		<spring.version>7.0.9</spring.version>
-		<!-- CVE override: spring-boot 4.1.1 ships tomcat 11.0.24, CVE-2026-65182/65905/68525 need 11.0.25 -->
-		<tomcat.version>11.0.25</tomcat.version>
+		<!-- CVE override: spring-boot 4.1.1 ships tomcat 11.0.24, CVE-2026-65182/65905/68525 need 11.0.25, CVE-2026-118028 needs 11.0.29 -->
+		<tomcat.version>11.0.29</tomcat.version>
 		<!-- CVE override: spring-boot 4.1.1 ships jackson 3.1.5, CVE-2026-89407/89425/68497/91776/91777 need 3.1.7 -->
 		<jackson-bom.version>3.1.7</jackson-bom.version>
 		<!-- CVE override: spring-boot 4.1.1 ships freemarker 2.3.34, CVE-2026-84939 needs 2.3.35 -->
 		<freemarker.version>2.3.35</freemarker.version>
+		<!-- CVE override: mybatis-spring-boot-starter 4.0.1 ships mybatis 3.5.19 which shades ognl 3.4.4, CVE-2026-113730 needs ognl 3.4.13+ (shaded in mybatis 3.5.20) -->
+		<mybatis.version>3.5.20</mybatis.version>
 		<!-- mybatis & db -->
 		<mybatis-spring-boot-starter.version>4.0.1</mybatis-spring-boot-starter.version>
 		<mysql-connector-j.version>9.7.0</mysql-connector-j.version>
@@ -91,6 +93,11 @@
 				<groupId>org.freemarker</groupId>
 				<artifactId>freemarker</artifactId>
 				<version>${freemarker.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.mybatis</groupId>
+				<artifactId>mybatis</artifactId>
+				<version>${mybatis.version}</version>
 			</dependency>
 			<!-- CVE override: imported BOMs are applied in order, jackson-bom must come before spring-boot-dependencies -->
 			<dependency>
